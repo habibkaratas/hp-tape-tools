@@ -9,6 +9,7 @@ Two independent tools, each in its own folder:
 | Tool | Folder | What it does |
 |------|--------|--------------|
 | **LTO-CM decoder** | [`lto-cm-decoder/`](lto-cm-decoder/) | Decode an LTO Cartridge Memory (LTO-CM / MAM) dump: cartridge identity, media maker, **EOD position**, usage & health counters. |
+| **SCSI sense decoder** | [`scsi-sense-decoder/`](scsi-sense-decoder/) | Turn a raw SCSI sense buffer (or Key/ASC/ASCQ triple) into plain English: sense key, ASC/ASCQ text, tape FILEMARK/EOM/ILI bits, recovery hints. |
 | **Library temp-password** | [`hp-library-password/`](hp-library-password/) | Regenerate the time-based front-panel service password for HP libraries / autoloaders when the admin password is lost. |
 
 ## Why
@@ -35,6 +36,9 @@ python lto-cm-decoder/lto_cm_decode.py mytape.cm
 # Or try it on a synthetic sample (no tape required)
 python lto-cm-decoder/examples/make_sample_cm.py
 python lto-cm-decoder/lto_cm_decode.py sample.cm
+
+# Decode a SCSI sense buffer (or a Key/ASC/ASCQ triple)
+python scsi-sense-decoder/scsi_sense_decode.py --kcq 8/00/05
 
 # Generate a library front-panel temp password for a given date/hour
 python hp-library-password/hpe-tape-loader-reset.py 2022 1 1 0
