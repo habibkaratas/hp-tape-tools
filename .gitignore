@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Sample / scratch CM dumps produced by the examples
+sample.cm
+*.cm.bin
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
